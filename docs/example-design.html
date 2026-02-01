@@ -1,0 +1,526 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zique | Smart Quiz Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        indigo: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#6366f1', // Soft Purple/Indigo base
+                            600: '#4f46e5',
+                            900: '#312e81',
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                        },
+                        coral: {
+                            400: '#fb7185', // Soft coral
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities for smooth gradients and specific UI details */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Custom toggle switch style */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6366f1;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-panel border-b border-slate-200/50 top-0">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-teal-400 flex items-center justify-center text-white">
+                    <iconify-icon icon="solar:magic-stick-3-linear" width="20"></iconify-icon>
+                </div>
+                <span class="text-xl font-semibold tracking-tight text-slate-800 group-hover:text-indigo-600 transition-colors">Zique</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Features</a>
+                <a href="#how-it-works" class="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">How it Works</a>
+                <a href="#pricing" class="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Pricing</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden md:block text-sm font-medium text-slate-600 hover:text-indigo-600">Log in</a>
+                <a href="#" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-4 rounded-full transition-all shadow-lg shadow-indigo-500/20 active:scale-95">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="blob bg-indigo-200 w-96 h-96 top-0 -left-20"></div>
+        <div class="blob bg-teal-200 w-80 h-80 bottom-0 right-0"></div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 text-center lg:text-left space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-medium">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        </span>
+                        New: AI Quiz Generation
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 leading-[1.1]">
+                        Create Smart Quizzes That <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-500">Engage &amp; Convert</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-500 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                        Build interactive quizzes, assessments, and lead-magnets in minutes. No coding required—just pure engagement.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#" class="w-full sm:w-auto text-center bg-slate-900 hover:bg-slate-800 text-white text-base font-medium py-3 px-8 rounded-full transition-all shadow-xl shadow-slate-900/10">
+                            Get Started Free
+                        </a>
+                        <a href="#" class="w-full sm:w-auto text-center bg-white border border-slate-200 hover:border-indigo-300 text-slate-600 hover:text-indigo-600 text-base font-medium py-3 px-8 rounded-full transition-all flex items-center justify-center gap-2 group">
+                            <iconify-icon icon="solar:play-circle-linear" class="text-xl group-hover:text-indigo-500 transition-colors"></iconify-icon>
+                            View Demo
+                        </a>
+                    </div>
+
+                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-4 text-sm text-slate-400">
+                        <div class="flex items-center gap-1">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-teal-500"></iconify-icon> No credit card
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-teal-500"></iconify-icon> 14-day free trial
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual (Mock UI) -->
+                <div class="lg:w-1/2 w-full relative">
+                    <div class="relative bg-white rounded-3xl shadow-2xl shadow-indigo-500/10 border border-slate-100 p-6 md:p-8 animate-fade-in-up">
+                        <!-- Browser Dots -->
+                        <div class="flex gap-2 mb-6">
+                            <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                            <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                            <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                        </div>
+
+                        <!-- Quiz Card -->
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center text-xs font-medium text-slate-400 uppercase tracking-wider">
+                                <span>Question 1 of 5</span>
+                                <span class="text-indigo-500">Personality Quiz</span>
+                            </div>
+                            
+                            <h3 class="text-xl md:text-2xl font-medium text-slate-800">What is your biggest goal for this year?</h3>
+
+                            <div class="space-y-3">
+                                <!-- Option 1 -->
+                                <div class="group flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 cursor-pointer transition-all">
+                                    <div class="w-6 h-6 rounded-full border-2 border-slate-300 group-hover:border-indigo-500 mr-4 flex items-center justify-center">
+                                        <div class="w-3 h-3 rounded-full bg-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                    </div>
+                                    <span class="text-slate-600 font-medium group-hover:text-indigo-700">Grow my audience</span>
+                                </div>
+                                
+                                <!-- Option 2 -->
+                                <div class="group flex items-center p-4 rounded-xl border border-indigo-500 bg-indigo-50/50 cursor-pointer transition-all shadow-sm">
+                                    <div class="w-6 h-6 rounded-full border-2 border-indigo-500 mr-4 flex items-center justify-center">
+                                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                                    </div>
+                                    <span class="text-indigo-900 font-medium">Generate more leads</span>
+                                    <span class="ml-auto text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded">Selected</span>
+                                </div>
+
+                                <!-- Option 3 -->
+                                <div class="group flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 cursor-pointer transition-all">
+                                    <div class="w-6 h-6 rounded-full border-2 border-slate-300 group-hover:border-indigo-500 mr-4 flex items-center justify-center">
+                                        <div class="w-3 h-3 rounded-full bg-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                    </div>
+                                    <span class="text-slate-600 font-medium group-hover:text-indigo-700">Launch a new product</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end pt-2">
+                                <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30">Next Question</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 hidden md:flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center">
+                            <iconify-icon icon="solar:chart-2-linear" width="24"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Conversion Rate</p>
+                            <p class="text-lg font-semibold text-slate-800">42.8%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="py-10 border-y border-slate-200/60 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <p class="text-center text-sm font-medium text-slate-400 mb-8">TRUSTED BY 10,000+ CREATORS &amp; TEAMS</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Mock Logos using text/icons for demo purposes -->
+                <div class="flex items-center gap-2 text-slate-800 font-semibold tracking-tight text-xl">
+                    <iconify-icon icon="solar:atom-linear" class="text-indigo-600"></iconify-icon> EduLearn
+                </div>
+                <div class="flex items-center gap-2 text-slate-800 font-semibold tracking-tight text-xl">
+                    <iconify-icon icon="solar:infinity-linear" class="text-teal-500"></iconify-icon> LoopScale
+                </div>
+                <div class="flex items-center gap-2 text-slate-800 font-semibold tracking-tight text-xl">
+                    <iconify-icon icon="solar:layers-minimalistic-linear" class="text-coral-400"></iconify-icon> Stacked
+                </div>
+                <div class="flex items-center gap-2 text-slate-800 font-semibold tracking-tight text-xl">
+                    <iconify-icon icon="solar:bolt-linear" class="text-yellow-500"></iconify-icon> SparkCo
+                </div>
+                <div class="flex items-center gap-2 text-slate-800 font-semibold tracking-tight text-xl">
+                    <iconify-icon icon="solar:planet-linear" class="text-blue-500"></iconify-icon> Orbit
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-slate-50 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">Everything you need to grow</h2>
+                <p class="text-slate-500 text-lg">Powerful features wrapped in a simple, intuitive interface designed for creators.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:magic-stick-3-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Easy Quiz Builder</h3>
+                    <p class="text-slate-500 leading-relaxed">Drag-and-drop editor to create beautiful quizzes in seconds. No coding skills needed.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:chart-square-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Real-time Analytics</h3>
+                    <p class="text-slate-500 leading-relaxed">Track views, completions, and drop-off rates instantly to optimize performance.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:palette-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Custom Branding</h3>
+                    <p class="text-slate-500 leading-relaxed">Remove our logo, add your colors, fonts, and custom domains for a seamless look.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:link-circle-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Shareable Links</h3>
+                    <p class="text-slate-500 leading-relaxed">Embed on your website or share a unique link on social media instantly.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:mailbox-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Email Integrations</h3>
+                    <p class="text-slate-500 leading-relaxed">Connect with Mailchimp, ConvertKit, and Zapier to send leads directly to your list.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:smartphone-linear" width="24"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Mobile Perfect</h3>
+                    <p class="text-slate-500 leading-relaxed">Quizzes are optimized for all devices, ensuring a smooth experience everywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="space-y-12">
+                    <div class="space-y-4">
+                        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">From idea to leads in three simple steps</h2>
+                        <p class="text-slate-500 text-lg">Zique removes the friction so you can focus on the content.</p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 font-semibold flex items-center justify-center">1</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900 mb-2">Create your quiz</h3>
+                                <p class="text-slate-500">Choose a template or start from scratch. Add questions, images, and logic branching.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-teal-100 text-teal-600 font-semibold flex items-center justify-center">2</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900 mb-2">Publish &amp; Share</h3>
+                                <p class="text-slate-500">Get a direct link or copy the embed code to place the quiz on your own site.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-coral-100 text-coral-400 font-semibold flex items-center justify-center">3</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900 mb-2">Capture Leads</h3>
+                                <p class="text-slate-500">Gate the results behind an email capture form and watch your audience grow.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract Visual -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-indigo-100 to-teal-100 rounded-[3rem] transform rotate-3"></div>
+                    <div class="relative bg-white rounded-[2.5rem] shadow-2xl p-8 border border-slate-100">
+                        <div class="flex items-center justify-between mb-8">
+                            <h4 class="font-semibold text-slate-800">Quiz Flow</h4>
+                            <div class="flex gap-2">
+                                <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Flow Chart Simulation -->
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="w-full p-4 rounded-xl border-2 border-indigo-100 bg-indigo-50/50 text-center">
+                                <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider mb-1 block">Start</span>
+                                <span class="font-medium text-slate-700">Question 1</span>
+                            </div>
+                            
+                            <iconify-icon icon="solar:arrow-down-linear" class="text-slate-300"></iconify-icon>
+                            
+                            <div class="grid grid-cols-2 gap-4 w-full">
+                                <div class="p-3 rounded-xl border border-slate-200 text-center text-sm text-slate-500 bg-slate-50">Option A</div>
+                                <div class="p-3 rounded-xl border border-slate-200 text-center text-sm text-slate-500 bg-slate-50">Option B</div>
+                            </div>
+
+                            <div class="flex gap-16 w-full justify-center">
+                                <iconify-icon icon="solar:arrow-down-linear" class="text-slate-300"></iconify-icon>
+                                <iconify-icon icon="solar:arrow-down-linear" class="text-slate-300"></iconify-icon>
+                            </div>
+
+                            <div class="w-full p-4 rounded-xl border-2 border-teal-100 bg-teal-50/50 text-center relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-teal-400"></div>
+                                <span class="text-xs font-semibold text-teal-600 uppercase tracking-wider mb-1 block">Result</span>
+                                <span class="font-medium text-slate-700">Personalized Outcome</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Zique Section (Bento Grid Style) -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 mb-4">Why creators love Zique</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Large Card -->
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col justify-center">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="bg-indigo-100 text-indigo-600 p-3 rounded-2xl">
+                            <iconify-icon icon="solar:rocket-2-linear" width="32"></iconify-icon>
+                        </div>
+                        <span class="text-4xl font-bold text-slate-900 tracking-tighter">10x</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-2">Faster Setup</h3>
+                    <p class="text-slate-500">Don't waste hours figuring out complex software. Our interface is designed for speed, so you can launch your campaign in minutes.</p>
+                </div>
+
+                <!-- Tall Card -->
+                <div class="bg-gradient-to-b from-indigo-600 to-indigo-700 rounded-3xl p-8 shadow-lg text-white flex flex-col justify-between">
+                    <div>
+                        <iconify-icon icon="solar:star-fall-linear" width="32" class="mb-6 opacity-80"></iconify-icon>
+                        <h3 class="text-2xl font-semibold mb-2">Beautiful UI</h3>
+                        <p class="text-indigo-100 opacity-90 text-sm">Design matters. Your quizzes will look professionally designed out of the box.</p>
+                    </div>
+                    <div class="mt-8 bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/10">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-2 h-2 rounded-full bg-teal-400"></div>
+                            <span class="text-xs font-medium">Customer Rating</span>
+                        </div>
+                        <div class="text-2xl font-bold">4.9/5.0</div>
+                    </div>
+                </div>
+
+                <!-- Wide Bottom Card -->
+                <div class="md:col-span-3 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-semibold text-slate-900 mb-2">Built for growth</h3>
+                        <p class="text-slate-500 mb-6">Integrate with your favorite tools seamlessly.</p>
+                        <div class="flex gap-4">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-slate-400"><iconify-icon icon="solar:cloud-linear" width="24"></iconify-icon></div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-slate-400"><iconify-icon icon="solar:database-linear" width="24"></iconify-icon></div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-slate-400"><iconify-icon icon="solar:folder-linear" width="24"></iconify-icon></div>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full bg-slate-50 rounded-2xl p-6 border border-slate-100 border-dashed border-2 flex items-center justify-center text-slate-400 font-medium">
+                        Your Tech Stack + Zique
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-5xl mx-auto bg-gradient-to-br from-indigo-900 to-indigo-800 rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden shadow-2xl shadow-indigo-900/30">
+            <!-- Decorative circles -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-teal-500 opacity-10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+            <div class="relative z-10 space-y-8">
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white">Launch your first quiz today</h2>
+                <p class="text-indigo-100 text-lg md:text-xl max-w-xl mx-auto">Join thousands of creators who are engaging their audience and generating leads on autopilot.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#" class="w-full sm:w-auto bg-white text-indigo-900 text-base font-semibold py-4 px-8 rounded-full hover:bg-indigo-50 transition-colors shadow-lg">
+                        Start Free Trial
+                    </a>
+                    <a href="#" class="w-full sm:w-auto bg-transparent border border-indigo-400 text-white text-base font-medium py-4 px-8 rounded-full hover:bg-indigo-800/50 transition-colors">
+                        View Pricing
+                    </a>
+                </div>
+                <p class="text-indigo-300/60 text-sm mt-6">No credit card required • Cancel anytime</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center text-white">
+                            <iconify-icon icon="solar:magic-stick-3-linear" width="14"></iconify-icon>
+                        </div>
+                        <span class="text-lg font-bold tracking-tight text-slate-900">Zique</span>
+                    </a>
+                    <p class="text-slate-500 text-sm max-w-xs">The easiest way to create interactive quizzes for lead generation and audience engagement.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="font-semibold text-slate-900 text-sm">Product</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Templates</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-semibold text-slate-900 text-sm">Resources</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Case Studies</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">API Docs</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-semibold text-slate-900 text-sm">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-indigo-600 transition-colors">Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+                <p>© 2023 Zique Inc. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-indigo-600"><iconify-icon icon="solar:camera-linear" width="20"></iconify-icon></a>
+                    <a href="#" class="hover:text-indigo-600"><iconify-icon icon="solar:mention-circle-linear" width="20"></iconify-icon></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body></html>
